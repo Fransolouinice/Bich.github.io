@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Récepteur Caméra</title>
+</head>
+<body>
+  <h2>📺 Récepteur (Vizyalize Kamera Yon Lòt Aparèy)</h2>
+
+  <video id="remoteVideo" autoplay playsinline style="width: 100%; max-width: 500px;"></video>
+
+  <div>
+    <input id="peerIdInput" placeholder="Antre ID PeerJS" style="margin-top: 10px;" />
+    <button onclick="connect()">Se connecter</button>
+  </div>
+
+  <script src="https://unpkg.com/peerjs@1.4.7/dist/peerjs.min.js"></script>
+  <script>
+    const peer = new Peer();
+
+    function connect() {
+      const peerId = document.getElementById('peerIdInput').value.trim();
+
+      if (!peerId) {
+        alert("Tanpri antre ID PeerJS la.");
+        return;
+      }
+
+      // Apèl
+      const call = peer.call(peerId, null);
+
+      // Si li resevwa yon stream videyo
+      call.on('stream', remoteStream => {
+        document.getElementById('remoteVideo').srcObject = remoteStream;
+        console.log("Stream resevwa!");
+      });
+
+      // Erè
+      call.on('error', err => {
+        console.error("Erè koneksyon:", err);
+        alert("Erè koneksyon. Asire w ID a kòrèk epi emitter ouvè.");
+      });
+    }
+
+    // Debug: wè si Peer konekte
+    peer.on('open', id => {
+      console.log("Receiver PeerJS ID:", id);
+    });
+  </script>
+</body>
+</html>
